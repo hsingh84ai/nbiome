@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync-r": "cp ../r/sd2_patch.R public/r/sd2_patch.R",
+    "sync-r": "node -e \"require('fs').copyFileSync('../r/sd2_patch.R', 'public/r/sd2_patch.R')\"",
     "predev": "npm run sync-r",
     "prebuild": "npm run sync-r",
     "dev": "vite --port 5199 --strictPort",
