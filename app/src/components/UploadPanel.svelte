@@ -19,25 +19,29 @@
     { label: 'Newick tree', file: 'tree.nwk' },
   ];
 
-  let parts = $state([]), busy = $state(''), error = $state(''), dragging = $state(false);
+  let parts = $state([]), busy = $state(''), error = $state(''), dragging = $state(false), dropped = $state(0);
   let input;
 
   async function add(files) {
     error = '';
+    const refused = [];
     for (const f of files) {
       busy = `Reading ${f.name}`;
       try {
         const p = await readFile(f, s => busy = s);
         parts = [...parts.filter(x => x.role !== p.role || p.role === 'unknown'), p];
-      } catch (e) { error = `${f.name}: ${e.message}`; }
+      } catch (e) { refused.push(`${f.name}: ${e.message}`); }
     }
     busy = '';
     tryAssemble();
+    // a file that could not be read stays on screen, whatever the other files gave (tryAssemble sets its own message)
+    if (refused.length) error = [...refused, error].filter(Boolean).join(' ');
   }
   function remove(i) { parts = parts.filter((_, k) => k !== i); tryAssemble(); }
   function tryAssemble() {
+    dropped = 0;
     if (!parts.some(p => p.role === 'table' || p.role === 'phyloseq')) return;
-    try { onload(assembleDataset(parts)); error = ''; }
+    try { const ds = assembleDataset(parts); dropped = ds.droppedSamples; onload(ds); error = ''; }
     catch (e) { error = e.message; }
   }
   const dims = p => p.role === 'table' || p.role === 'phyloseq' ? `${p.samples?.length ?? p.colIds?.length ?? '?'} × ${p.taxa?.length ?? p.rowIds?.length ?? '?'}`
@@ -56,6 +60,7 @@
 
   {#if busy}<p class="note">{busy}…</p>{/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
+  {#if dropped}<p class="note" role="status">{dropped} {dropped > 1 ? 'samples in the feature table have' : 'sample in the feature table has'} no row in the metadata and {dropped > 1 ? 'were' : 'was'} left out.</p>{/if}
 
   {#if parts.length}
     <ul class="parts">
