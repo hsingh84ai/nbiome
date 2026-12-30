@@ -1,0 +1,14 @@
+# Only the code needed to run the app is tracked. Everything else in this folder stays local.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/app/
+!/r/
+/r/*
+!/r/sd2_patch.R
+
+node_modules/
+/app/dist/
+/app/README.md
+/app/src/lib/gpower/README.md

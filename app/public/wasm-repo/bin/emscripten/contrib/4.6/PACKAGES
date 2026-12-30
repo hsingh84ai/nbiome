@@ -1,0 +1,1646 @@
+Package: ade4
+Version: 1.7-24
+Depends: R (>= 3.5.0)
+Imports: graphics, grDevices, methods, stats, utils, MASS, pixmap, sp,
+        Rcpp
+LinkingTo: Rcpp, RcppArmadillo
+Suggests: ade4TkGUI, adegraphics, adephylo, adespatial, ape, CircStats,
+        deldir, lattice, spdep, splancs, waveslim, progress, foreach,
+        parallel, doParallel, iterators, knitr, rmarkdown
+License: GPL (>= 2)
+MD5sum: f0e5d107b95291b212c4611f83bcb4c9
+File: ade4_1.7-24.tgz
+
+Package: ANCOMBC
+Version: 2.15.1
+Depends: R (>= 4.5.0)
+Imports: stats, DescTools, Hmisc, MASS, Matrix, Rdpack, doParallel,
+        doRNG, energy, foreach, gtools, lme4, lmerTest, multcomp,
+        nloptr, parallel, utils, quadprog
+Suggests: mia (>= 1.18.0), DT, S4Vectors, SingleCellExperiment,
+        SummarizedExperiment, TreeSummarizedExperiment, dplyr, knitr,
+        magrittr, microbiome, phyloseq, rmarkdown, testthat, tidyr,
+        tidyverse
+License: Artistic-2.0
+MD5sum: 9192462567a0caef35db3f9f3fc11cc7
+File: ANCOMBC_2.15.1.tgz
+
+Package: ape
+Version: 5.8-1
+Depends: R (>= 3.2.0)
+Imports: nlme, lattice, graphics, methods, stats, utils, parallel, Rcpp
+        (>= 0.12.0), digest
+LinkingTo: Rcpp
+Suggests: gee, expm, igraph, phangorn, xml2
+License: GPL-2 | GPL-3
+MD5sum: 9e0543143855a80f9b53296a66557af4
+File: ape_5.8-1.tgz
+
+Package: askpass
+Version: 1.2.1
+Imports: sys (>= 2.1)
+Suggests: testthat
+License: MIT + file LICENSE
+MD5sum: 7c769a60b06c6306a1feadc3712ebbe8
+File: askpass_1.2.1.tgz
+
+Package: backports
+Version: 1.5.1
+Depends: R (>= 3.0.0)
+License: GPL-2 | GPL-3
+MD5sum: a42352c3977e6158b09a56d982874c82
+File: backports_1.5.1.tgz
+
+Package: base64enc
+Version: 0.1-6
+Depends: R (>= 2.9.0)
+Enhances: png
+License: GPL-2 | GPL-3
+MD5sum: d5093b50096872598e6acc3c5d56b184
+File: base64enc_0.1-6.tgz
+
+Package: Biobase
+Version: 2.73.2
+Depends: R (>= 2.10), BiocGenerics (>= 0.27.1), utils
+Imports: methods
+Suggests: tools, tkWidgets, ALL, RUnit, golubEsets, BiocStyle, knitr,
+        limma
+License: Artistic-2.0
+MD5sum: 6c5c189c426801e56a2d50ebe6b4d263
+File: Biobase_2.73.2.tgz
+
+Package: BiocGenerics
+Version: 0.59.13
+Depends: R (>= 4.0.0), methods, utils, graphics, stats, generics
+Suggests: datasets, Biobase, S4Vectors, IRanges, S4Arrays, SparseArray,
+        DelayedArray, HDF5Array, ZarrArray, GenomicRanges, pwalign,
+        Rsamtools, AnnotationDbi, affy, affyPLM, DESeq2, flowClust,
+        MSnbase, annotate, MultipleAlignment, MultiAssayExperiment,
+        msa, RUnit
+License: Artistic-2.0
+MD5sum: 6597196d1be60c850b2eec929f834003
+File: BiocGenerics_0.59.13.tgz
+
+Package: biomformat
+Version: 1.41.0
+Depends: R (>= 4.1), methods
+Imports: jsonlite (>= 0.9.16), Matrix (>= 1.7-0)
+Suggests: testthat (>= 0.10), knitr (>= 1.10), BiocStyle (>= 1.6),
+        rmarkdown (>= 0.7), SummarizedExperiment, S4Vectors, tibble,
+        rhdf5
+License: GPL-2
+MD5sum: 56492a0455dcd8ec601262f6fc041321
+File: biomformat_1.41.0.tgz
+
+Package: Biostrings
+Version: 2.81.9
+Depends: R (>= 4.1.0), BiocGenerics (>= 0.37.0), S4Vectors (>=
+        0.27.12), IRanges (>= 2.47.5), XVector (>= 0.37.1), Seqinfo
+Imports: methods, grDevices, stats, crayon
+LinkingTo: S4Vectors, IRanges, XVector
+Suggests: utils, graphics, pwalign, MultipleAlignment, BSgenome (>=
+        1.13.14), BSgenome.Celegans.UCSC.ce2 (>= 1.3.11),
+        BSgenome.Dmelanogaster.UCSC.dm3 (>= 1.3.11),
+        BSgenome.Hsapiens.UCSC.hg18, drosophila2probe, hgu95av2probe,
+        hgu133aprobe, GenomicFeatures (>= 1.3.14), hgu95av2cdf, affy
+        (>= 1.41.3), affydata (>= 1.11.5), RUnit, BiocStyle, knitr,
+        testthat (>= 3.0.0), covr
+License: Artistic-2.0
+MD5sum: a2f58e331f7b6c11294457f04f5ce34d
+File: Biostrings_2.81.9.tgz
+
+Package: bit
+Version: 4.6.0
+Depends: R (>= 3.4.0)
+Suggests: testthat (>= 3.0.0), roxygen2, knitr, markdown, rmarkdown,
+        microbenchmark, bit64 (>= 4.0.0), ff (>= 4.0.0)
+License: GPL-2 | GPL-3
+MD5sum: 34611a4fbe67e7356254cf8b7b4bcc28
+File: bit_4.6.0.tgz
+
+Package: bit64
+Version: 4.8.6
+Depends: R (>= 3.5.0)
+Imports: bit (>= 4.0.0), graphics, methods, stats, utils
+Suggests: patrick (>= 0.3.0), testthat (>= 3.3.0), withr
+License: GPL-2 | GPL-3
+MD5sum: 674e866f7c7683090c45f40b70921f23
+File: bit64_4.8.6.tgz
+
+Package: boot
+Version: 1.3-32
+Priority: recommended
+Depends: R (>= 3.0.0), graphics, stats
+Suggests: MASS, survival
+License: Unlimited
+MD5sum: 065265208bf9aeeec1f77bee67b1cff6
+File: boot_1.3-32.tgz
+
+Package: bslib
+Version: 0.12.0
+Depends: R (>= 2.10)
+Imports: base64enc, cachem, fastmap (>= 1.1.1), grDevices, htmltools
+        (>= 0.5.8), jquerylib (>= 0.1.3), jsonlite, lifecycle, memoise
+        (>= 2.0.1), mime, rlang, sass (>= 0.4.9)
+Suggests: brand.yml, bsicons, curl, fontawesome, future, ggplot2,
+        knitr, lattice, magrittr, rappdirs, rmarkdown (>= 2.7), shiny
+        (>= 1.11.1.9000), testthat, thematic, tools, utils, withr, yaml
+License: MIT + file LICENSE
+MD5sum: 62ab705afc29df026e3932edd9fd9d38
+File: bslib_0.12.0.tgz
+
+Package: cachem
+Version: 1.1.0
+Imports: rlang, fastmap (>= 1.2.0)
+Suggests: testthat
+License: MIT + file LICENSE
+MD5sum: 154f936625f5e30ad6e65b6a0e25fd03
+File: cachem_1.1.0.tgz
+
+Package: cellranger
+Version: 1.1.0
+Depends: R (>= 3.0.0)
+Imports: rematch, tibble
+Suggests: covr, testthat (>= 1.0.0), knitr, rmarkdown
+License: MIT + file LICENSE
+MD5sum: 12bf54b9cf642368f102082b41fa086d
+File: cellranger_1.1.0.tgz
+
+Package: checkmate
+Version: 2.3.4
+Depends: R (>= 3.0.0)
+Imports: backports (>= 1.1.0), utils
+Suggests: R6, fastmatch, data.table (>= 1.9.8), devtools, ggplot2,
+        knitr, magrittr, microbenchmark, rmarkdown, testthat (>=
+        3.0.4), tinytest (>= 1.1.0), tibble
+License: BSD_3_clause + file LICENSE
+MD5sum: cb958bf76cc22b3e6c23b7f07213bc78
+File: checkmate_2.3.4.tgz
+
+Package: class
+Version: 7.3-24
+Priority: recommended
+Depends: R (>= 3.0.0), stats, utils
+Suggests: MASS
+License: GPL-2 | GPL-3
+MD5sum: 09658b1dd3ff2f2d3c3a982f08595fab
+File: class_7.3-24.tgz
+
+Package: cli
+Version: 3.6.6
+Depends: R (>= 3.4)
+Imports: utils
+Suggests: callr, covr, crayon, digest, glue (>= 1.6.0), grDevices,
+        htmltools, htmlwidgets, knitr, methods, processx, ps (>=
+        1.3.4.9000), rlang (>= 1.0.2.9003), rmarkdown, rprojroot,
+        rstudioapi, testthat (>= 3.2.0), tibble, whoami, withr
+License: MIT + file LICENSE
+MD5sum: 9969e89a653cbd6adab0f2272549f629
+File: cli_3.6.6.tgz
+
+Package: clipr
+Version: 0.8.1
+Imports: utils
+Suggests: covr, knitr, rmarkdown, rstudioapi (>= 0.5), testthat (>=
+        2.0.0)
+License: GPL-3
+MD5sum: f9ca6bb09965eef86570a65029b70f04
+File: clipr_0.8.1.tgz
+
+Package: cluster
+Version: 2.1.8.3
+Priority: recommended
+Depends: R (>= 3.5.0)
+Imports: graphics, grDevices, stats, utils
+Suggests: MASS, Matrix
+Enhances: mvoutlier, fpc, ellipse, sfsmisc
+License: GPL (>= 2)
+MD5sum: 3b62bdbda8f8485691d12f22e8731608
+File: cluster_2.1.8.3.tgz
+
+Package: codetools
+Version: 0.2-20
+Priority: recommended
+Depends: R (>= 2.1)
+License: GPL
+MD5sum: 2eb1578dcd3ad1c70cd26c82204ca1ad
+File: codetools_0.2-20.tgz
+
+Package: collapse
+Version: 2.1.8
+Depends: R (>= 4.1.0)
+Imports: Rcpp (>= 1.0.1)
+LinkingTo: Rcpp
+Suggests: fastverse, data.table, magrittr, kit, xts, zoo, plm, fixest,
+        vars, RcppArmadillo, RcppEigen, tibble, dplyr, ggplot2, scales,
+        microbenchmark, testthat, covr, knitr, rmarkdown, withr, bit64
+License: GPL (>= 2) | file LICENSE
+MD5sum: 5b5f51eae2f0a1ce0b25b2e657e61353
+File: collapse_2.1.8.tgz
+
+Package: colorspace
+Version: 2.1-4
+Depends: R (>= 3.0.0), methods
+Imports: graphics, grDevices, stats
+Suggests: datasets, utils, KernSmooth, MASS, kernlab, mvtnorm, vcd,
+        tcltk, shiny, shinyjs, ggplot2, dplyr, scales, grid, png, jpeg,
+        knitr, rmarkdown, RColorBrewer, rcartocolor, scico, viridis,
+        wesanderson
+License: BSD_3_clause + file LICENSE
+MD5sum: dac08c7deef05bffbf068dfb77e0f6cf
+File: colorspace_2.1-4.tgz
+
+Package: crayon
+Version: 1.5.3
+Imports: grDevices, methods, utils
+Suggests: mockery, rstudioapi, testthat, withr
+License: MIT + file LICENSE
+MD5sum: e2e843316f9cb55e9d8538f5df779794
+File: crayon_1.5.3.tgz
+
+Package: curl
+Version: 8.0.0
+Depends: R (>= 3.0.0)
+Suggests: spelling, testthat (>= 1.0.0), knitr, jsonlite, later,
+        rmarkdown, httpuv (>= 1.4.4), webutils
+License: MIT + file LICENSE
+MD5sum: 6d7a1050c3f147426ad2845b12a814c8
+File: curl_8.0.0.tgz
+
+Package: data.table
+Version: 1.18.6.1
+Depends: R (>= 3.4.0)
+Imports: methods
+Suggests: bit64 (>= 4.0.0), bit (>= 4.0.4), R.utils (>= 2.13.0), xts,
+        zoo (>= 1.8-1), yaml, knitr, markdown
+License: MPL-2.0 | file LICENSE
+MD5sum: 721dcdc909555a9697efa874013cbbd9
+File: data.table_1.18.6.1.tgz
+
+Package: DescTools
+Version: 0.99.60
+Depends: base, stats, R (>= 4.2.0)
+Imports: graphics, grDevices, methods, MASS, utils, boot, mvtnorm,
+        expm, Rcpp (>= 0.12.10), rstudioapi, Exact, gld, data.table,
+        readxl, readr, haven, httr, withr, cli, fs
+LinkingTo: Rcpp
+Suggests: RDCOMClient, tcltk, VGAM, R.rsp, testthat (>= 3.0.0)
+License: GPL (>= 2)
+MD5sum: 78657194fbc4b5f3ff2cee4c07a248cf
+File: DescTools_0.99.60.tgz
+
+Package: digest
+Version: 0.6.39
+Depends: R (>= 3.3.0)
+Imports: utils
+Suggests: tinytest, simplermarkdown, rbenchmark
+License: GPL (>= 2)
+MD5sum: dd041ecb4440c3188d8f7e7b4e411aa1
+File: digest_0.6.39.tgz
+
+Package: doParallel
+Version: 1.0.17
+Depends: R (>= 2.14.0), foreach (>= 1.2.0), iterators (>= 1.0.0),
+        parallel, utils
+Suggests: caret, mlbench, rpart, RUnit
+Enhances: compiler
+License: GPL-2
+MD5sum: b953dabf75b8c0300f4fe6de94bde554
+File: doParallel_1.0.17.tgz
+
+Package: doRNG
+Version: 1.8.6.3
+Depends: R (>= 3.0.0), foreach, rngtools (>= 1.5)
+Imports: stats, utils, iterators
+Suggests: doParallel, doMPI, doRedis, rbenchmark, knitr, rbibutils (>=
+        1.3), testthat, covr
+License: GPL (>= 2)
+MD5sum: 6aa06998b6a0803bb8f4c1ec28006db5
+File: doRNG_1.8.6.3.tgz
+
+Package: dplyr
+Version: 1.2.1
+Depends: R (>= 4.1.0)
+Imports: cli (>= 3.6.2), generics, glue (>= 1.3.2), lifecycle (>=
+        1.0.5), magrittr (>= 1.5), methods, pillar (>= 1.9.0), R6,
+        rlang (>= 1.1.7), tibble (>= 3.2.0), tidyselect (>= 1.2.0),
+        utils, vctrs (>= 0.7.1)
+Suggests: broom, covr, DBI, dbplyr (>= 2.2.1), ggplot2, knitr, Lahman,
+        lobstr, nycflights13, purrr, rmarkdown, RSQLite, stringi (>=
+        1.7.6), testthat (>= 3.1.5), tidyr (>= 1.3.0), withr
+License: MIT + file LICENSE
+MD5sum: 743bd7ab74a190fe3a5c63b8b054fade
+File: dplyr_1.2.1.tgz
+
+Package: e1071
+Version: 1.7-17
+Imports: graphics, grDevices, class, stats, methods, utils, proxy
+Suggests: cluster, mlbench, nnet, randomForest, rpart, SparseM, xtable,
+        Matrix, MASS, slam
+License: GPL-2 | GPL-3
+MD5sum: b99b5c7ad69edf3ff9f351ce6486407f
+File: e1071_1.7-17.tgz
+
+Package: energy
+Version: 1.7-12
+Depends: R (>= 3.1)
+Imports: Rcpp (>= 0.12.6), stats, boot, gsl
+LinkingTo: Rcpp
+Suggests: MASS, CompQuadForm, knitr, rmarkdown
+License: GPL (>= 2)
+MD5sum: 0ea3071940b03a178120ca2801b0815e
+File: energy_1.7-12.tgz
+
+Package: evaluate
+Version: 1.0.5
+Depends: R (>= 3.6.0)
+Suggests: callr, covr, ggplot2 (>= 3.3.6), lattice, methods, pkgload,
+        ragg (>= 1.4.0), rlang (>= 1.1.5), knitr, testthat (>= 3.0.0),
+        withr
+License: MIT + file LICENSE
+MD5sum: a2512b26c925426eda02cfa33fe3170e
+File: evaluate_1.0.5.tgz
+
+Package: Exact
+Version: 3.3
+Depends: R (>= 3.5.0)
+Imports: graphics, stats, utils, rootSolve
+Suggests: ExactData
+License: GPL-2
+MD5sum: 3a2ea65891cc6317d135145a5d9e2280
+File: Exact_3.3.tgz
+
+Package: expm
+Version: 1.0-1
+Depends: Matrix
+Imports: methods
+Suggests: RColorBrewer, sfsmisc, Rmpfr
+License: GPL (>= 2)
+MD5sum: 7d969ef416832b8df56a79532b8f8662
+File: expm_1.0-1.tgz
+
+Package: farver
+Version: 2.1.2
+Suggests: covr, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: d4d2197542b63048e6d99dcefef59a43
+File: farver_2.1.2.tgz
+
+Package: fastmap
+Version: 1.2.0
+Suggests: testthat (>= 2.1.1)
+License: MIT + file LICENSE
+MD5sum: c82b9058e1ff5341c0b08275e3d4946f
+File: fastmap_1.2.0.tgz
+
+Package: FNN
+Version: 1.1.4.1
+Depends: R (>= 4.0.0)
+Suggests: chemometrics, mvtnorm
+License: GPL (>= 2)
+MD5sum: 7e5432333f0e3a903ef329252d9616c6
+File: FNN_1.1.4.1.tgz
+
+Package: fontawesome
+Version: 0.5.3
+Depends: R (>= 3.3.0)
+Imports: rlang (>= 1.0.6), htmltools (>= 0.5.1.1)
+Suggests: covr, dplyr (>= 1.0.8), gt (>= 0.9.0), knitr (>= 1.31),
+        testthat (>= 3.0.0), rsvg
+License: MIT + file LICENSE
+MD5sum: a493310db58199378ddc337d19a9dabd
+File: fontawesome_0.5.3.tgz
+
+Package: forcats
+Version: 1.0.1
+Depends: R (>= 4.1)
+Imports: cli (>= 3.4.0), glue, lifecycle, magrittr, rlang (>= 1.0.0),
+        tibble
+Suggests: covr, dplyr, ggplot2, knitr, readr, rmarkdown, testthat (>=
+        3.0.0), withr
+License: MIT + file LICENSE
+MD5sum: fc57b90a75f574692a162fc748a3daf5
+File: forcats_1.0.1.tgz
+
+Package: foreach
+Version: 1.5.2
+Depends: R (>= 2.5.0)
+Imports: codetools, utils, iterators
+Suggests: randomForest, doMC, doParallel, testthat, knitr, rmarkdown
+License: Apache License (== 2.0)
+MD5sum: 52d67d82353b2a669f077afea57646e8
+File: foreach_1.5.2.tgz
+
+Package: foreign
+Version: 0.8-91
+Priority: recommended
+Depends: R (>= 4.0.0)
+Imports: methods, utils, stats
+License: GPL (>= 2)
+MD5sum: 298f551fbc7d3d9618b5b022f847cd93
+File: foreign_0.8-91.tgz
+
+Package: Formula
+Version: 1.2-6
+Depends: R (>= 2.0.0), stats
+Suggests: knitr, rmarkdown
+License: GPL-2 | GPL-3
+MD5sum: bd2d44be4e28f9ce327d2e427a3e698f
+File: Formula_1.2-6.tgz
+
+Package: fs
+Version: 2.1.0
+Depends: R (>= 4.1)
+Imports: methods
+Suggests: covr, crayon, knitr, pillar (>= 1.0.0), rmarkdown, spelling,
+        testthat (>= 3.0.0), tibble (>= 1.1.0), vctrs (>= 0.3.0), withr
+License: MIT + file LICENSE
+MD5sum: d8960842a51fa7819e77e1cc177be9ae
+File: fs_2.1.0.tgz
+
+Package: future
+Version: 1.76.0
+Depends: R (>= 3.2.0)
+Imports: digest, globals (>= 0.18.0), listenv (>= 0.8.0), parallel,
+        parallelly (>= 1.44.0), tools, utils
+Suggests: methods, RhpcBLASctl, R.rsp, markdown
+License: Apache License (>= 2)
+MD5sum: 8e93143b78adec595fac8d0ae7757e47
+File: future_1.76.0.tgz
+
+Package: future.apply
+Version: 1.20.2
+Depends: R (>= 3.2.0), future (>= 1.49.0)
+Imports: globals, parallel, utils
+Suggests: datasets, stats, tools, listenv, R.rsp, markdown
+License: GPL (>= 2)
+MD5sum: 589eababf508c4c171e85dd1cf9e99ef
+File: future.apply_1.20.2.tgz
+
+Package: generics
+Version: 0.1.4
+Depends: R (>= 3.6)
+Imports: methods
+Suggests: covr, pkgload, testthat (>= 3.0.0), tibble, withr
+License: MIT + file LICENSE
+MD5sum: 218be80e8ad1725dfe54cb3c3412d23b
+File: generics_0.1.4.tgz
+
+Package: ggnewscale
+Version: 0.5.2
+Imports: ggplot2 (>= 3.5.0)
+Suggests: testthat, vdiffr, covr
+License: GPL-3
+MD5sum: e4b57f134bfee49c50ebbdf386eb6f01
+File: ggnewscale_0.5.2.tgz
+
+Package: ggplot2
+Version: 4.0.3
+Depends: R (>= 4.1)
+Imports: cli, grDevices, grid, gtable (>= 0.3.6), isoband, lifecycle (>
+        1.0.1), rlang (>= 1.1.0), S7, scales (>= 1.4.0), stats, vctrs
+        (>= 0.6.0), withr (>= 2.5.0)
+Suggests: broom, covr, dplyr, ggplot2movies, hexbin, Hmisc, hms, knitr,
+        mapproj, maps, MASS, mgcv, multcomp, munsell, nlme, profvis,
+        quantreg, quarto, ragg (>= 1.2.6), RColorBrewer, roxygen2,
+        rpart, sf (>= 0.7-3), svglite (>= 2.1.2), testthat (>= 3.1.5),
+        tibble, vdiffr (>= 1.0.6), xml2
+Enhances: sp
+License: MIT + file LICENSE
+MD5sum: 853c8cabb5f13906af19a92c26210247
+File: ggplot2_4.0.3.tgz
+
+Package: gld
+Version: 2.6.8
+Imports: stats, graphics, e1071, lmom
+License: GPL (>= 2)
+MD5sum: 7aee5d7caf0ea69af5e722cb782681cc
+File: gld_2.6.8.tgz
+
+Package: globals
+Version: 0.20.0
+Depends: R (>= 3.1.2)
+Imports: codetools
+License: LGPL (>= 2.1)
+MD5sum: 4b1932d05f602266871804906a2dcb7c
+File: globals_0.20.0.tgz
+
+Package: glue
+Version: 1.8.1
+Depends: R (>= 4.1)
+Imports: methods
+Suggests: crayon, DBI (>= 1.2.0), dplyr, knitr, rlang, rmarkdown,
+        RSQLite, testthat (>= 3.2.0), vctrs (>= 0.3.0), waldo (>=
+        0.5.3), withr
+License: MIT + file LICENSE
+MD5sum: 4e61fadc9bdd09c8b66fe9b1f8532127
+File: glue_1.8.1.tgz
+
+Package: gmp
+Version: 0.7-5.1
+Depends: R (>= 3.5.0)
+Imports: methods
+Suggests: Rmpfr, MASS, round
+License: GPL (>= 2)
+MD5sum: 2694741131e3c131755cfc50c49078b7
+File: gmp_0.7-5.1.tgz
+
+Package: GPArotation
+Version: 2026.8-2
+Depends: R (>= 3.5.0)
+Imports: stats,grDevices,graphics, utils
+License: GPL (>= 2)
+MD5sum: 4e72bf9e2f27650f71f2e356377821e9
+File: GPArotation_2026.8-2.tgz
+
+Package: gridExtra
+Version: 2.3.1
+Imports: gtable, grid, grDevices, graphics, utils
+Suggests: ggplot2, egg, lattice, knitr, testthat
+License: GPL (>= 2)
+MD5sum: 7682b2af0084b8627f05ec1384d1b3ba
+File: gridExtra_2.3.1.tgz
+
+Package: gsl
+Version: 2.1-9
+Depends: R (>= 4.5.0)
+License: GPL-3
+MD5sum: fb85e224b8909ac9fda4ca68d35b9fd7
+File: gsl_2.1-9.tgz
+
+Package: gtable
+Version: 0.3.6
+Depends: R (>= 4.0)
+Imports: cli, glue, grid, lifecycle, rlang (>= 1.1.0), stats
+Suggests: covr, ggplot2, knitr, profvis, rmarkdown, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: e7fbf6603a3ff216ddcf38249bfaf3b4
+File: gtable_0.3.6.tgz
+
+Package: gtools
+Version: 3.9.5
+Depends: methods, stats, utils
+Suggests: car, gplots, knitr, rstudioapi, SGP, taxize
+License: GPL-2
+MD5sum: c9e5842b10dcbf9fa62c45ee695faf6a
+File: gtools_3.9.5.tgz
+
+Package: haven
+Version: 2.5.5
+Depends: R (>= 3.6)
+Imports: cli (>= 3.0.0), forcats (>= 0.2.0), hms, lifecycle, methods,
+        readr (>= 0.1.0), rlang (>= 0.4.0), tibble, tidyselect, vctrs
+        (>= 0.3.0)
+LinkingTo: cpp11
+Suggests: covr, crayon, fs, knitr, pillar (>= 1.4.0), rmarkdown,
+        testthat (>= 3.0.0), utf8
+License: MIT + file LICENSE
+MD5sum: 854ec035c2357ef5ff47de17ff8828f4
+File: haven_2.5.5.tgz
+
+Package: highr
+Version: 0.12
+Depends: R (>= 3.3.0)
+Imports: xfun (>= 0.18)
+Suggests: knitr, markdown, testit
+License: GPL
+MD5sum: e99608d3cf6075e29c6ce2139d2b226e
+File: highr_0.12.tgz
+
+Package: Hmisc
+Version: 5.3-0
+Depends: R (>= 4.2.0)
+Imports: methods, ggplot2, cluster, rpart, nnet, foreign, gtable, grid,
+        gridExtra, data.table, htmlTable (>= 1.11.0), viridisLite,
+        htmltools, base64enc, colorspace, rmarkdown, knitr, Formula
+Suggests: survival, qreport, acepack, chron, rms, mice, rstudioapi,
+        tables, plotly (>= 4.5.6), rlang, VGAM, leaps, pcaPP, digest,
+        parallel, polspline, abind, kableExtra, rio, lattice,
+        latticeExtra, gt, sparkline, jsonlite, htmlwidgets, qs2,
+        getPass, keyring, safer, htm2txt, boot
+License: GPL (>= 2)
+MD5sum: 2b5f400fd1e52d0ae03d0d044d08a146
+File: Hmisc_5.3-0.tgz
+
+Package: hms
+Version: 1.1.4
+Imports: cli, lifecycle, methods, pkgconfig, rlang (>= 1.0.2), vctrs
+        (>= 0.3.8)
+Suggests: crayon, lubridate, pillar (>= 1.1.0), testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: b027a9020c9236eec96d7b8eed5a8700
+File: hms_1.1.4.tgz
+
+Package: htmlTable
+Version: 2.5.0
+Depends: R (>= 4.1)
+Imports: stringr, knitr (>= 1.6), magrittr (>= 1.5), methods,
+        checkmate, htmlwidgets, htmltools, rstudioapi (>= 0.6)
+Suggests: testthat, XML, xml2, Hmisc, rmarkdown, chron, lubridate,
+        tibble, purrr, tidyselect, glue, rlang, tidyr (>= 0.7.2), dplyr
+        (>= 0.7.4)
+License: GPL (>= 3)
+MD5sum: 6f83337ebaf6174b81a11ee88953bd8e
+File: htmlTable_2.5.0.tgz
+
+Package: htmltools
+Version: 0.5.9
+Depends: R (>= 2.14.1)
+Imports: base64enc, digest, fastmap (>= 1.1.0), grDevices, rlang (>=
+        1.0.0), utils
+Suggests: Cairo, markdown, ragg, shiny, testthat, withr
+Enhances: knitr
+License: GPL (>= 2)
+MD5sum: 074ba05bcbee88007e97a21573b42acd
+File: htmltools_0.5.9.tgz
+
+Package: htmlwidgets
+Version: 1.6.4
+Imports: grDevices, htmltools (>= 0.5.7), jsonlite (>= 0.9.16), knitr
+        (>= 1.8), rmarkdown, yaml
+Suggests: testthat
+Enhances: shiny (>= 1.1)
+License: MIT + file LICENSE
+MD5sum: 26385444206c43d4f233802f4f942ba2
+File: htmlwidgets_1.6.4.tgz
+
+Package: httr
+Version: 1.4.9
+Depends: R (>= 3.6)
+Imports: curl (>= 5.1.0), jsonlite, mime, openssl (>= 0.8), R6
+Suggests: covr, httpuv, jpeg, knitr, png, readr, rmarkdown, testthat
+        (>= 0.8.0), xml2
+License: MIT + file LICENSE
+MD5sum: 3d29e5d044f2533173851f594e069ca7
+File: httr_1.4.9.tgz
+
+Package: huge
+Version: 2.0.1
+Depends: R (>= 3.4.0)
+Imports: Matrix, igraph, MASS, grDevices, graphics, methods, parallel,
+        stats, utils, Rcpp
+LinkingTo: Rcpp
+Suggests: testthat (>= 3.1.7)
+License: GPL-2
+MD5sum: efd1564935408d233e200b95068ae55f
+File: huge_2.0.1.tgz
+
+Package: igraph
+Version: 2.3.1
+Depends: methods, R (>= 3.5.0)
+Imports: cli, graphics, grDevices, lifecycle, magrittr, Matrix,
+        pkgconfig (>= 2.0.0), rlang (>= 1.1.0), stats, utils, vctrs
+LinkingTo: cpp11 (>= 0.5.0)
+Suggests: ape (>= 5.7-0.1), callr, decor, digest, igraphdata, knitr,
+        rgl (>= 1.3.14), rmarkdown, scales, stats4, tcltk, testthat,
+        vdiffr, withr
+Enhances: graph
+License: GPL (>= 2)
+MD5sum: e98d0d09473a17d5902a065df738097f
+File: igraph_2.3.1.tgz
+
+Package: IRanges
+Version: 2.47.5
+Depends: R (>= 4.0.0), methods, utils, stats, BiocGenerics (>= 0.59.5),
+        S4Vectors (>= 0.51.8)
+Imports: stats4
+LinkingTo: S4Vectors
+Suggests: XVector, GenomicRanges, Rsamtools, GenomicAlignments,
+        GenomicFeatures, BSgenome.Celegans.UCSC.ce2, pasillaBamSubset,
+        RUnit, BiocStyle
+License: Artistic-2.0
+MD5sum: ddcda827ff6486512219dcb9c8baf36a
+File: IRanges_2.47.5.tgz
+
+Package: isoband
+Version: 0.3.0
+Imports: cli, grid, rlang, utils
+LinkingTo: cpp11
+Suggests: covr, ggplot2, knitr, magick, bench, rmarkdown, sf, testthat
+        (>= 3.0.0), xml2
+License: MIT + file LICENSE
+MD5sum: b622cf2a0d972e4e9d867e360a484692
+File: isoband_0.3.0.tgz
+
+Package: iterators
+Version: 1.0.14
+Depends: R (>= 2.5.0), utils
+Suggests: RUnit, foreach
+License: Apache License (== 2.0)
+MD5sum: f6d521ac4d73ca702be7cc0518d6290f
+File: iterators_1.0.14.tgz
+
+Package: jquerylib
+Version: 0.1.4
+Imports: htmltools
+Suggests: testthat
+License: MIT + file LICENSE
+MD5sum: 62e6d390bc44e7a5eb0ec6bdcef02c29
+File: jquerylib_0.1.4.tgz
+
+Package: jsonlite
+Version: 2.0.0
+Depends: methods
+Suggests: httr, vctrs, testthat, knitr, rmarkdown, R.rsp, sf
+License: MIT + file LICENSE
+MD5sum: 4c4a5b39fdf8d03ea1d194080827352e
+File: jsonlite_2.0.0.tgz
+
+Package: kernlab
+Version: 0.9-33
+Depends: R (>= 2.10)
+Imports: methods, stats, grDevices, graphics
+License: GPL-2
+MD5sum: 4edc88d8dab57a97592e882106ef1948
+File: kernlab_0.9-33.tgz
+
+Package: KernSmooth
+Version: 2.23-27
+Priority: recommended
+Depends: R (>= 2.5.0), stats
+Suggests: MASS, carData
+License: Unlimited
+MD5sum: a7cead75435398a7728baf22c458fb9e
+File: KernSmooth_2.23-27.tgz
+
+Package: knitr
+Version: 1.52
+Depends: R (>= 3.6.0)
+Imports: evaluate (>= 0.15), highr (>= 0.11), methods, tools, xfun (>=
+        0.52), yaml (>= 2.1.19)
+Suggests: bslib, DBI (>= 0.4-1), digest, formatR, gifski, gridSVG,
+        htmlwidgets (>= 0.7), jpeg, JuliaCall (>= 0.11.1), magick,
+        litedown (>= 0.10), otel, otelsdk, png, ragg (>= 1.5.0),
+        reticulate (>= 1.4), rgl (>= 0.95.1201), rlang, rmarkdown,
+        sass, showtext, styler (>= 1.2.0), targets (>= 0.6.0), testit,
+        tibble, tikzDevice (>= 0.10), tinytex (>= 0.56), webshot,
+        rstudioapi, svglite
+License: GPL
+MD5sum: 81d8d086076f1ea11ad24f449508ca70
+File: knitr_1.52.tgz
+
+Package: ks
+Version: 1.15.3
+Depends: R (>= 2.10.0)
+Imports: FNN (>= 1.1), kernlab, KernSmooth (>= 2.22), Matrix, mclust,
+        mgcv, multicool, mvtnorm (>= 1.0-0), pracma
+Suggests: geometry, knitr, MASS, misc3d (>= 0.4-0), oz, plot3D, rgl (>=
+        0.66), rmarkdown
+License: GPL-2 | GPL-3
+MD5sum: 61019357323c14514d728fbdf8518a0b
+File: ks_1.15.3.tgz
+
+Package: labeling
+Version: 0.4.3
+Imports: stats, graphics
+License: MIT + file LICENSE | Unlimited
+MD5sum: 8716cde95fcede366579cc56d8952769
+File: labeling_0.4.3.tgz
+
+Package: lattice
+Version: 0.23-1
+Priority: recommended
+Depends: R (>= 4.0.0)
+Imports: grid, grDevices, graphics, stats, utils
+Suggests: KernSmooth, MASS, latticeExtra, colorspace
+Enhances: chron, zoo
+License: GPL (>= 2)
+MD5sum: 650009c18932375176db0afc690ae06c
+File: lattice_0.23-1.tgz
+
+Package: lifecycle
+Version: 1.0.5
+Depends: R (>= 3.6)
+Imports: cli (>= 3.4.0), rlang (>= 1.1.0)
+Suggests: covr, knitr, lintr (>= 3.1.0), rmarkdown, testthat (>=
+        3.0.1), tibble, tidyverse, tools, vctrs, withr, xml2
+License: MIT + file LICENSE
+MD5sum: 56e8354c9d8473374c6139f2ed97be80
+File: lifecycle_1.0.5.tgz
+
+Package: listenv
+Version: 1.1.0
+Depends: R (>= 3.1.2)
+Suggests: R.utils, R.rsp, markdown
+License: Apache License (>= 2)
+MD5sum: 7283ad320267dfbe8660fad24f8a5be1
+File: listenv_1.1.0.tgz
+
+Package: lme4
+Version: 2.0-6
+Depends: R (>= 3.6), Matrix, methods, stats
+Imports: MASS, Rdpack, boot, graphics, grid, lattice, minqa (>=
+        1.1.15), nlme (>= 3.1-123), nloptr (>= 1.0.4), parallel,
+        reformulas (>= 0.4.3.1), splines, utils
+LinkingTo: Matrix (>= 1.5-0), Rcpp (>= 1.1.1-1.1), RcppEigen (>=
+        0.3.3.9.4)
+Suggests: DHARMa, HSAUR3, MEMSS, car, dfoptim, future.apply, gamm4,
+        ggplot2, glmmTMB, gridExtra, knitr, merDeriv, mgcv, mlmRev,
+        numDeriv, optimx (>= 2013.8.6), pbkrtest, performance,
+        rmarkdown, rr2, see, semEff, statmod, testthat (>= 0.8.1),
+        tibble
+License: GPL (>= 2)
+MD5sum: afc1ea9855ba8a887a57e9d244efebb9
+File: lme4_2.0-6.tgz
+
+Package: lmerTest
+Version: 3.2-1
+Depends: R (>= 3.2.5), lme4 (>= 1.1-10), stats, methods
+Imports: numDeriv, MASS, ggplot2, reformulas
+Suggests: pbkrtest (>= 0.4-3), tools
+License: GPL (>= 2)
+MD5sum: 5333482422e83bb4016b419ff08526dc
+File: lmerTest_3.2-1.tgz
+
+Package: lmom
+Version: 3.3
+Depends: R (>= 3.0.0)
+Imports: stats, graphics
+License: Common Public License Version 1.0
+MD5sum: d70f72891dc02894c76d424334dd8dcc
+File: lmom_3.3.tgz
+
+Package: maaslin3
+Version: 1.5.7
+Depends: R (>= 4.4)
+Imports: data.table, collapse (>= 2.1.0), lmerTest, lme4, optparse,
+        mirai, multcomp, ggplot2, RColorBrewer, patchwork, scales,
+        rlang, ggnewscale, survival, methods, BiocGenerics, reformulas
+Suggests: knitr, testthat (>= 2.1.0), rmarkdown, markdown, kableExtra,
+        dplyr, SummarizedExperiment, TreeSummarizedExperiment
+License: MIT + file LICENSE
+MD5sum: 5b711cd4a7dfcafb98b8f59d430ab79a
+File: maaslin3_1.5.7.tgz
+
+Package: magrittr
+Version: 2.0.5
+Depends: R (>= 3.4.0)
+Suggests: covr, knitr, rlang, rmarkdown, testthat
+License: MIT + file LICENSE
+MD5sum: b8de5e142ae82a1e9ebdcc8cc60bc885
+File: magrittr_2.0.5.tgz
+
+Package: MASS
+Version: 7.3-66
+Priority: recommended
+Depends: R (>= 4.4.0), grDevices, graphics, stats, utils
+Imports: methods
+Suggests: lattice, nlme, nnet, survival
+License: GPL-2 | GPL-3
+MD5sum: 85b17c99d6e9b9a3558e1ac3d5a1bc7a
+File: MASS_7.3-66.tgz
+
+Package: Matrix
+Version: 1.7-6
+Priority: recommended
+Depends: R (>= 4.4), methods
+Imports: grDevices, graphics, grid, lattice, stats, utils
+Suggests: MASS, datasets, sfsmisc, tools
+Enhances: SparseM, graph
+License: GPL (>= 2) | file LICENCE
+MD5sum: 8126d0a5013e40717c0da22a203b6ce3
+File: Matrix_1.7-6.tgz
+
+Package: mclust
+Version: 6.1.3
+Depends: R (>= 3.0)
+Imports: stats, utils, graphics, grDevices
+Suggests: knitr (>= 1.4), rmarkdown (>= 2.10), mix (>= 1.0), geometry
+        (>= 0.4), MASS
+License: GPL (>= 2)
+MD5sum: fc99b1e663df8eb530c8f4036995824a
+File: mclust_6.1.3.tgz
+
+Package: memoise
+Version: 2.0.1
+Imports: rlang (>= 0.4.10), cachem
+Suggests: digest, aws.s3, covr, googleAuthR, googleCloudStorageR, httr,
+        testthat
+License: MIT + file LICENSE
+MD5sum: d82cce8a0b0e283d380bcd226f9ebcb9
+File: memoise_2.0.1.tgz
+
+Package: mgcv
+Version: 1.9-4
+Priority: recommended
+Depends: R (>= 4.4.0), nlme (>= 3.1-64)
+Imports: methods, stats, graphics, Matrix, splines, utils
+Suggests: parallel, survival, MASS
+License: GPL (>= 2)
+MD5sum: af2dbd29efb26b586c9c6a0491e8ad95
+File: mgcv_1.9-4.tgz
+
+Package: MIDASim
+Version: 2.0
+Depends: R (>= 3.5.0)
+Imports: psych, MASS, pracma, scam, stats
+Suggests: vegan, phyloseq, rmarkdown, knitr, roxygen2, testthat
+License: GPL-2
+MD5sum: fcd98b7022fb3c4166e43472cf14d532
+File: MIDASim_2.0.tgz
+
+Package: mime
+Version: 0.13
+Imports: tools
+License: GPL
+MD5sum: b5704733cf224d10f6c922aa3472e7ea
+File: mime_0.13.tgz
+
+Package: minqa
+Version: 1.2.8
+Imports: Rcpp (>= 0.9.10)
+LinkingTo: Rcpp
+License: GPL-2
+MD5sum: be3969af07ea65295f136cba270c8f86
+File: minqa_1.2.8.tgz
+
+Package: mirai
+Version: 2.7.3
+Depends: R (>= 3.6)
+Imports: nanonext (>= 1.10.3)
+Suggests: cli, litedown, mori, otel, otelsdk, secretbase
+Enhances: parallel, promises
+License: MIT + file LICENSE
+MD5sum: 03e6f65ea24de4cb5e3c342d17e485d4
+File: mirai_2.7.3.tgz
+
+Package: mnormt
+Version: 2.1.1
+Depends: R (>= 2.2.0)
+License: GPL-2 | GPL-3
+MD5sum: d9266619150127203b0367a4fcf635ca
+File: mnormt_2.1.1.tgz
+
+Package: multcomp
+Version: 1.4-32
+Depends: stats, graphics, mvtnorm (>= 1.0-10), survival (>= 2.39-4),
+        TH.data (>= 1.0-2)
+Imports: sandwich (>= 2.3-0), codetools
+Suggests: lme4 (>= 0.999375-16), nlme, robustbase, coin, MASS, foreign,
+        xtable, lmtest, coxme (>= 2.2-1), SimComp, ISwR, tram (>=
+        0.2-5), fixest (>= 0.10), glmmTMB, DoseFinding, HH, asd,
+        gsDesign, lattice, bibtex
+License: GPL-2
+MD5sum: ab934a2e6de371a055a218971cf7bd41
+File: multcomp_1.4-32.tgz
+
+Package: multicool
+Version: 1.0.1
+Depends: methods, Rcpp (>= 0.11.2)
+LinkingTo: Rcpp
+License: GPL-2
+MD5sum: 7bdd3416041b8d26a2ea54a067c0a73e
+File: multicool_1.0.1.tgz
+
+Package: multtest
+Version: 2.69.0
+Depends: R (>= 2.10), methods, BiocGenerics, Biobase
+Imports: survival, MASS, stats4
+Suggests: snow
+License: LGPL
+MD5sum: 3a1bd3cc1a79784dff204ac00efb7677
+File: multtest_2.69.0.tgz
+
+Package: mvtnorm
+Version: 1.2-4
+Depends: R(>= 3.5.0)
+Imports: stats
+Suggests: qrng, numDeriv
+License: GPL-2
+MD5sum: 44dab965c495f278a033039741069fa3
+File: mvtnorm_1.2-4.tgz
+
+Package: nanonext
+Version: 1.10.3
+Depends: R (>= 3.6)
+Suggests: later, litedown, yaml
+Enhances: promises
+License: MIT + file LICENSE
+MD5sum: 8fdf87210ab06ea1f9eefd21e14a316a
+File: nanonext_1.10.3.tgz
+
+Package: nlme
+Version: 3.1-171
+Priority: recommended
+Depends: R (>= 3.6.0)
+Imports: graphics, stats, utils, lattice
+Suggests: MASS
+License: GPL (>= 2)
+MD5sum: 55d1cbc062e3c15137fc8fbd4bacd871
+File: nlme_3.1-171.tgz
+
+Package: nloptr
+Version: 2.2.1.9000
+Suggests: knitr, rmarkdown, covr, tinytest
+License: LGPL (>= 3)
+MD5sum: 7feccba0177b0c478c6c4cc49b93a429
+File: nloptr_2.2.1.9000.tgz
+
+Package: nnet
+Version: 7.3-21
+Priority: recommended
+Depends: R (>= 3.0.0), stats, utils
+Suggests: MASS
+License: GPL-2 | GPL-3
+MD5sum: a78b4310df56d141a950e39b609d0645
+File: nnet_7.3-21.tgz
+
+Package: numDeriv
+Version: 2016.8-1.1
+Depends: R (>= 2.11.1)
+License: GPL-2
+MD5sum: 4cedc70ba377c654e2d1a3c863ba0006
+File: numDeriv_2016.8-1.1.tgz
+
+Package: openssl
+Version: 2.4.2
+Imports: askpass
+Suggests: curl, testthat (>= 2.1.0), digest, knitr, rmarkdown,
+        jsonlite, jose, sodium
+License: MIT + file LICENSE
+MD5sum: 2e6de846d450dea43aa59c7d961953d7
+File: openssl_2.4.2.tgz
+
+Package: optparse
+Version: 1.8.2
+Depends: R (>= 3.6.0)
+Imports: methods
+Suggests: knitr (>= 1.15.19), rmarkdown, stringr, testthat
+License: GPL (>= 2)
+MD5sum: c7ed304cbf091ffb978c0c368f4faf01
+File: optparse_1.8.2.tgz
+
+Package: parallelly
+Version: 1.48.0
+Imports: parallel, tools, utils
+Suggests: commonmark, base64enc
+License: LGPL (>= 2.1)
+MD5sum: 61535a8dbfc3c97841661f232dfad77f
+File: parallelly_1.48.0.tgz
+
+Package: patchwork
+Version: 1.3.2
+Imports: ggplot2 (>= 3.0.0), gtable (>= 0.3.6), grid, stats, grDevices,
+        utils, graphics, rlang (>= 1.0.0), cli, farver
+Suggests: knitr, rmarkdown, gridGraphics, gridExtra, ragg, testthat (>=
+        2.1.0), vdiffr, covr, png, gt (>= 0.11.0)
+License: MIT + file LICENSE
+MD5sum: 08c6354335b5b6434868dfe7ae9f5d3f
+File: patchwork_1.3.2.tgz
+
+Package: permute
+Version: 0.9-10
+Depends: R (>= 3.6.0)
+Imports: stats
+Suggests: vegan (>= 2.0-0), testthat (>= 0.5), parallel, knitr,
+        rmarkdown, bookdown, sessioninfo
+License: GPL-2
+MD5sum: 0c3f2aa36a662de89f9dd1f3edd9a4a1
+File: permute_0.9-10.tgz
+
+Package: phyloseq
+Version: 1.57.0
+Depends: R (>= 3.3.0)
+Imports: ade4 (>= 1.7-4), ape (>= 5.0), Biobase (>= 2.36.2),
+        BiocGenerics (>= 0.22.0), biomformat (>= 1.0.0), Biostrings (>=
+        2.40.0), cluster (>= 2.0.4), data.table (>= 1.10.4), foreach
+        (>= 1.4.3), ggplot2 (>= 2.1.0), igraph (>= 1.0.1), methods (>=
+        3.3.0), multtest (>= 2.28.0), plyr (>= 1.8.3), reshape2 (>=
+        1.4.1), scales (>= 0.4.0), vegan (>= 2.5)
+Suggests: BiocStyle (>= 2.4), DESeq2 (>= 1.16.1), genefilter (>= 1.58),
+        knitr (>= 1.16), magrittr (>= 1.5), metagenomeSeq (>= 1.14),
+        rmarkdown (>= 1.6), testthat (>= 1.0.2)
+Enhances: doParallel (>= 1.0.10)
+License: AGPL-3
+MD5sum: a7de90904b9965e864e06143ab2e10e7
+File: phyloseq_1.57.0.tgz
+
+Package: pillar
+Version: 1.11.1
+Imports: cli (>= 2.3.0), glue, lifecycle, rlang (>= 1.0.2), utf8 (>=
+        1.1.0), utils, vctrs (>= 0.5.0)
+Suggests: bit64, DBI, debugme, DiagrammeR, dplyr, formattable, ggplot2,
+        knitr, lubridate, nanotime, nycflights13, palmerpenguins,
+        rmarkdown, scales, stringi, survival, testthat (>= 3.1.1),
+        tibble, units (>= 0.7.2), vdiffr, withr
+License: MIT + file LICENSE
+MD5sum: 8f3914dfbf8e31befcb5be91e82bb7b0
+File: pillar_1.11.1.tgz
+
+Package: pixmap
+Version: 0.4-14
+Imports: methods, graphics, grDevices
+License: GPL-2
+MD5sum: 75d16cee23c84aefcbf8e4565f35ce84
+File: pixmap_0.4-14.tgz
+
+Package: pkgconfig
+Version: 2.0.3
+Imports: utils
+Suggests: covr, testthat, disposables (>= 1.0.3)
+License: MIT + file LICENSE
+MD5sum: d4c1433142b2533b9243ec4b41e45505
+File: pkgconfig_2.0.3.tgz
+
+Package: plyr
+Version: 1.8.9
+Depends: R (>= 3.1.0)
+Imports: Rcpp (>= 0.11.0)
+LinkingTo: Rcpp
+Suggests: abind, covr, doParallel, foreach, iterators, itertools,
+        tcltk, testthat
+License: MIT + file LICENSE
+MD5sum: 24bbd0174625ad1546a3ffa989c478fc
+File: plyr_1.8.9.tgz
+
+Package: pracma
+Version: 2.4.6
+Depends: R (>= 3.1.0)
+Imports: graphics, grDevices, stats, utils
+Suggests: NlcOptim, quadprog
+License: GPL (>= 3)
+MD5sum: 6b9df862c987cf392f251016b7cc8722
+File: pracma_2.4.6.tgz
+
+Package: proxy
+Version: 0.4-29
+Depends: R (>= 3.4.0)
+Imports: stats, utils
+Suggests: cba
+License: GPL-2 | GPL-3
+MD5sum: 8412397918f4d52b5219883893dc333c
+File: proxy_0.4-29.tgz
+
+Package: psych
+Version: 2.6.9
+Imports:
+        mnormt,parallel,stats,graphics,grDevices,methods,lattice,nlme,GPArotation
+Suggests: psychTools, lavaan, lme4, Rcsdp, graph, knitr, Rgraphviz
+License: GPL (>= 2)
+MD5sum: e10924eed8a1777fc3c68468f68b21c1
+File: psych_2.6.9.tgz
+
+Package: quadprog
+Version: 1.5-8
+Depends: R (>= 3.1.0)
+License: GPL (>= 2)
+MD5sum: f36663367072af1a357b98def99beacd
+File: quadprog_1.5-8.tgz
+
+Package: R6
+Version: 2.6.1
+Depends: R (>= 3.6)
+Suggests: lobstr, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: 2e7090562ea49b1d39c450c6377b6977
+File: R6_2.6.1.tgz
+
+Package: rappdirs
+Version: 0.3.4
+Depends: R (>= 4.1)
+Suggests: covr, roxygen2, testthat (>= 3.2.0), withr
+License: MIT + file LICENSE
+MD5sum: 48c8ae4dd0ece9a7e927d7668c070d6a
+File: rappdirs_0.3.4.tgz
+
+Package: rbibutils
+Version: 2.4.1
+Depends: R (>= 2.10)
+Imports: utils, tools
+Suggests: testthat
+License: GPL-2
+MD5sum: 9e36d3a9fc20b8ca948d9f0af4529338
+File: rbibutils_2.4.1.tgz
+
+Package: RColorBrewer
+Version: 1.1-3
+Depends: R (>= 2.0.0)
+License: Apache License 2.0
+MD5sum: 504f10e0d20f54951e847f0b5d53e145
+File: RColorBrewer_1.1-3.tgz
+
+Package: Rcpp
+Version: 1.1.2
+Depends: R (>= 3.5.0)
+Imports: methods, utils
+Suggests: tinytest, inline, rbenchmark, pkgKitten (>= 0.1.2)
+License: GPL (>= 2)
+MD5sum: 8bd684a7371ad3ee690e210fce82c219
+File: Rcpp_1.1.2.tgz
+
+Package: Rdpack
+Version: 2.6.6
+Depends: R (>= 2.15.0), methods
+Imports: tools, utils, rbibutils (> 2.4)
+Suggests: grDevices, testthat, rstudioapi, rprojroot, gbRd
+License: GPL (>= 2)
+MD5sum: ba7cdd4f50290ac42c728ad48b84ef8e
+File: Rdpack_2.6.6.tgz
+
+Package: readr
+Version: 2.2.0
+Depends: R (>= 4.1)
+Imports: cli, clipr, crayon, glue, hms (>= 0.4.1), lifecycle, methods,
+        R6, rlang, tibble, utils, vroom (>= 1.7.0), withr
+LinkingTo: cpp11, tzdb (>= 0.1.1)
+Suggests: covr, curl, datasets, knitr, rmarkdown, spelling, stringi,
+        testthat (>= 3.2.0), tzdb (>= 0.1.1), waldo, xml2
+License: MIT + file LICENSE
+MD5sum: 5c8691c3d2e808f90a2e7fd0cfb6d0e5
+File: readr_2.2.0.tgz
+
+Package: readxl
+Version: 1.5.0.1
+Depends: R (>= 4.1)
+Imports: cellranger, tibble (>= 2.0.1), utils
+LinkingTo: cpp11 (>= 0.5.5), progress
+Suggests: covr, knitr, rmarkdown, testthat (>= 3.1.6), withr
+License: MIT + file LICENSE
+MD5sum: f3e3ed8f0d6b58c1b15e090435da75d6
+File: readxl_1.5.0.1.tgz
+
+Package: reformulas
+Version: 0.4.4
+Imports: stats, methods, Matrix, Rdpack
+Suggests: lme4, tinytest, glmmTMB, Formula
+License: GPL-3
+MD5sum: d119ca16b1912ea936b42b442196a211
+File: reformulas_0.4.4.tgz
+
+Package: rematch
+Version: 2.0.0
+Suggests: covr, testthat
+License: MIT + file LICENSE
+MD5sum: 27a0471c253afb0c150399f831982eff
+File: rematch_2.0.0.tgz
+
+Package: reshape2
+Version: 1.4.5
+Depends: R (>= 3.1)
+Imports: plyr (>= 1.8.1), Rcpp, stringr
+LinkingTo: Rcpp
+Suggests: covr, lattice, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: de9d69413df0dc59dc399ade9dd9d1d3
+File: reshape2_1.4.5.tgz
+
+Package: rlang
+Version: 1.3.0
+Depends: R (>= 4.0.0)
+Imports: utils
+Suggests: cli (>= 3.1.0), covr, crayon, desc, fs, glue, knitr,
+        magrittr, methods, pillar, pkgload, rmarkdown, stats, testthat
+        (>= 3.3.2), tibble, usethis, vctrs (>= 0.2.3), withr
+Enhances: winch
+License: MIT + file LICENSE
+MD5sum: a758fe02ecac28000732930e4d7fd69c
+File: rlang_1.3.0.tgz
+
+Package: rmarkdown
+Version: 2.32
+Depends: R (>= 3.0)
+Imports: bslib (>= 0.2.5.1), evaluate (>= 0.13), fontawesome (>=
+        0.5.0), htmltools (>= 0.5.1), jquerylib, jsonlite, knitr (>=
+        1.50), methods, tinytex (>= 0.31), tools, utils, xfun (>=
+        0.36), yaml (>= 2.1.19)
+Suggests: digest, dygraphs, fs, rsconnect, downlit (>= 0.4.0), katex
+        (>= 1.4.0), sass (>= 0.4.0), shiny (>= 1.6.0), testthat (>=
+        3.0.3), tibble, vctrs, cleanrmd, withr (>= 2.4.2), xml2
+License: MIT + file LICENSE
+MD5sum: 9d46fc88914728f1408d88242ab5dc7d
+File: rmarkdown_2.32.tgz
+
+Package: Rmpfr
+Version: 1.1-3
+Depends: gmp (>= 0.6-1), R (>= 3.6.0)
+Imports: stats, utils, methods
+Suggests: DPQmpfr, MASS, Bessel, polynom, sfsmisc (>= 1.1-14)
+Enhances: dfoptim, pracma, DPQ
+License: GPL (>= 2)
+MD5sum: c9ce00da3e2727c0ce7977ca85430ce6
+File: Rmpfr_1.1-3.tgz
+
+Package: rngtools
+Version: 1.5.2
+Depends: R (>= 3.2.0), methods
+Imports: digest, utils, stats, parallel
+Suggests: covr, RUnit, testthat
+License: GPL-3
+MD5sum: e04a1274f2b3c312d8c2f104242b2965
+File: rngtools_1.5.2.tgz
+
+Package: rootSolve
+Version: 1.8.2.4
+Depends: R (>= 2.01)
+Imports: stats, graphics, grDevices
+License: GPL (>= 2)
+MD5sum: f52cfcc5aa890f52975c8a295c20a7da
+File: rootSolve_1.8.2.4.tgz
+
+Package: rpart
+Version: 4.1.27
+Priority: recommended
+Depends: R (>= 2.15.0), graphics, stats, grDevices
+Suggests: survival
+License: GPL-2 | GPL-3
+MD5sum: b4204cd55c1a852772c6a0dfad4d4410
+File: rpart_4.1.27.tgz
+
+Package: rstudioapi
+Version: 0.19.0
+Suggests: testthat, knitr, rmarkdown, clipr, covr, curl, jsonlite, R6,
+        withr
+License: MIT + file LICENSE
+MD5sum: 3ba5ad962d7189b4531741ad3c592623
+File: rstudioapi_0.19.0.tgz
+
+Package: S4Vectors
+Version: 0.51.10
+Depends: R (>= 4.1.0), methods, utils, stats, stats4, BiocGenerics (>=
+        0.59.5)
+Suggests: IRanges, GenomicRanges, SummarizedExperiment, Matrix,
+        DelayedArray, ShortRead, graph, data.table, RUnit, BiocStyle,
+        knitr
+License: Artistic-2.0
+MD5sum: d2fa8593b97200f6b6ae523fc4c65b4f
+File: S4Vectors_0.51.10.tgz
+
+Package: S7
+Version: 0.2.2
+Depends: R (>= 3.5.0)
+Imports: utils
+Suggests: bench, callr, covr, knitr, methods, rmarkdown, testthat (>=
+        3.2.0), tibble
+License: MIT + file LICENSE
+MD5sum: d5ae73c0b21af2b5fba3fd0be60007a7
+File: S7_0.2.2.tgz
+
+Package: sandwich
+Version: 3.1-3
+Depends: R (>= 3.0.0)
+Imports: stats, utils, zoo
+Suggests: AER, car, geepack, lattice, lme4, lmtest, MASS, multiwayvcov,
+        parallel, pcse, plm, pscl, scatterplot3d, stats4, strucchange,
+        survival
+License: GPL-2 | GPL-3
+MD5sum: f4fb29d8c92023678bf91d62ff82ff8a
+File: sandwich_3.1-3.tgz
+
+Package: sass
+Version: 0.4.10.9000
+Imports: fs (>= 1.2.4), rlang (>= 0.4.10), htmltools (>= 0.5.1), R6,
+        rappdirs
+Suggests: testthat, knitr, rmarkdown, withr, shiny, curl
+License: MIT + file LICENSE
+MD5sum: 234ad625aec1615335194e2ca409d9e9
+File: sass_0.4.10.9000.tgz
+
+Package: scales
+Version: 1.4.0
+Depends: R (>= 4.1)
+Imports: cli, farver (>= 2.0.3), glue, labeling, lifecycle, R6,
+        RColorBrewer, rlang (>= 1.1.0), viridisLite
+Suggests: bit64, covr, dichromat, ggplot2, hms (>= 0.5.0), stringi,
+        testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: c6a768d2e66ef32d1933e7f2541240a2
+File: scales_1.4.0.tgz
+
+Package: scam
+Version: 1.2-22
+Depends: R (>= 3.6.0)
+Imports: mgcv (>= 1.8-2), methods, stats, graphics, Matrix, splines
+Suggests: nlme, emmeans (>= 1.4.2), estimability
+License: GPL (>= 2)
+MD5sum: 792b40434a3d4309d4e78acb95eda935
+File: scam_1.2-22.tgz
+
+Package: Seqinfo
+Version: 1.3.2
+Depends: methods, BiocGenerics
+Imports: stats, S4Vectors (>= 0.51.8), IRanges (>= 2.47.3)
+Suggests: GenomeInfoDb, GenomicRanges, BSgenome, GenomicFeatures,
+        TxDb.Hsapiens.UCSC.hg38.knownGene,
+        TxDb.Dmelanogaster.UCSC.dm3.ensGene,
+        BSgenome.Hsapiens.UCSC.hg38, BSgenome.Celegans.UCSC.ce2, RUnit,
+        knitr, rmarkdown, BiocStyle
+License: Artistic-2.0
+MD5sum: bfeb40d06e62b68c0b04ea3229369dc5
+File: Seqinfo_1.3.2.tgz
+
+Package: sp
+Version: 2.2-4
+Depends: R (>= 3.5.0), methods
+Imports: utils, stats, graphics, grDevices, lattice, grid
+Suggests: RColorBrewer, gstat, deldir, knitr, maps, mapview, rmarkdown,
+        sf, terra, raster
+License: GPL (>= 2)
+MD5sum: f114f6f7f11a46665d3f0490d99a0ef3
+File: sp_2.2-4.tgz
+
+Package: SparseDOSSA2
+Version: 0.99.2
+Depends: ks, mvtnorm, huge, future.apply, magrittr, truncnorm, igraph,
+        Rmpfr
+Suggests: testthat (>= 2.1.0), cubature, BiocStyle, knitr, rmarkdown
+License: MIT + file LICENSE
+MD5sum: d4d52c18dffa6a97c98d9db7e9ead7ff
+File: SparseDOSSA2_0.99.2.tgz
+
+Package: stringi
+Version: 1.8.9
+Depends: R (>= 3.4)
+Imports: tools, utils, stats
+License: file LICENSE
+License_is_FOSS: yes
+MD5sum: c219f03eaa536d54881626a39aacc54a
+File: stringi_1.8.9.tgz
+
+Package: stringr
+Version: 1.6.0
+Depends: R (>= 4.1.0)
+Imports: cli, glue (>= 1.6.1), lifecycle (>= 1.0.3), magrittr, rlang
+        (>= 1.0.0), stringi (>= 1.5.3), vctrs (>= 0.4.0)
+Suggests: covr, dplyr, gt, htmltools, htmlwidgets, knitr, rmarkdown,
+        testthat (>= 3.0.0), tibble
+License: MIT + file LICENSE
+MD5sum: b291c4a51e4742f58ca3d8111557661f
+File: stringr_1.6.0.tgz
+
+Package: survival
+Version: 3.8-12
+Priority: recommended
+Depends: R (>= 4.1.0)
+Imports: graphics, Matrix, methods, splines, stats, utils
+License: LGPL (>= 2)
+MD5sum: 4af6cf600e60e1e40a29e6445cd56178
+File: survival_3.8-12.tgz
+
+Package: sys
+Version: 3.4.3
+Suggests: unix (>= 1.4), spelling, testthat
+License: MIT + file LICENSE
+MD5sum: 49c5edcf49ee2f75c3b25e6dfb620f62
+File: sys_3.4.3.tgz
+
+Package: TH.data
+Version: 1.1-5
+Depends: R (>= 3.5.0), survival, MASS
+Suggests: trtf, tram, rms, coin, ATR, multcomp, gridExtra, vcd,
+        colorspace, lattice, knitr, dplyr, openxlsx, plyr
+License: GPL-3
+MD5sum: 4977b48b6a054a3d2d4bd9e1e4ecd7e6
+File: TH.data_1.1-5.tgz
+
+Package: tibble
+Version: 3.3.1
+Depends: R (>= 3.4.0)
+Imports: cli, lifecycle (>= 1.0.0), magrittr, methods, pillar (>=
+        1.8.1), pkgconfig, rlang (>= 1.0.2), utils, vctrs (>= 0.5.0)
+Suggests: bench, bit64, blob, brio, callr, DiagrammeR, dplyr, evaluate,
+        formattable, ggplot2, here, hms, htmltools, knitr, lubridate,
+        nycflights13, pkgload, purrr, rmarkdown, stringi, testthat (>=
+        3.0.2), tidyr, withr
+License: MIT + file LICENSE
+MD5sum: 2158baadd4be00f1e9b7daafd1f46ee3
+File: tibble_3.3.1.tgz
+
+Package: tidyselect
+Version: 1.2.1
+Depends: R (>= 3.4)
+Imports: cli (>= 3.3.0), glue (>= 1.3.0), lifecycle (>= 1.0.3), rlang
+        (>= 1.0.4), vctrs (>= 0.5.2), withr
+Suggests: covr, crayon, dplyr, knitr, magrittr, rmarkdown, stringr,
+        testthat (>= 3.1.1), tibble (>= 2.1.3)
+License: MIT + file LICENSE
+MD5sum: 420fa2dbdf489ac69846156133226212
+File: tidyselect_1.2.1.tgz
+
+Package: tinytex
+Version: 0.61
+Imports: xfun (>= 0.48)
+Suggests: testit, rstudioapi
+License: MIT + file LICENSE
+MD5sum: 1cb09dc0bade36e38d0a38cc92ba5661
+File: tinytex_0.61.tgz
+
+Package: truncnorm
+Version: 1.0-9
+Depends: R (>= 3.4.0)
+Suggests: testthat
+License: GPL (>= 2)
+MD5sum: 09b328c8040cd530e16b6415e54c8cd1
+File: truncnorm_1.0-9.tgz
+
+Package: tzdb
+Version: 0.5.0
+Depends: R (>= 4.0.0)
+LinkingTo: cpp11 (>= 0.5.2)
+Suggests: covr, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: 0d828859168a4e014c27153f822488c2
+File: tzdb_0.5.0.tgz
+
+Package: utf8
+Version: 1.2.6
+Depends: R (>= 2.10)
+Suggests: cli, covr, knitr, rlang, rmarkdown, testthat (>= 3.0.0),
+        withr
+License: Apache License (== 2.0) | file LICENSE
+MD5sum: 5bfeac36a8dfb027caf5a2457f4c83f8
+File: utf8_1.2.6.tgz
+
+Package: vctrs
+Version: 0.7.3
+Depends: R (>= 4.0.0)
+Imports: cli (>= 3.4.0), glue, lifecycle (>= 1.0.3), rlang (>= 1.1.7)
+Suggests: bit64, covr, crayon, dplyr (>= 0.8.5), generics, knitr,
+        pillar (>= 1.4.4), pkgdown (>= 2.0.1), rmarkdown, testthat (>=
+        3.0.0), tibble (>= 3.1.3), waldo (>= 0.2.0), withr, xml2,
+        zeallot
+License: MIT + file LICENSE
+MD5sum: 0987e2b4d65141176b517116bbf51b20
+File: vctrs_0.7.3.tgz
+
+Package: vegan
+Version: 2.7-6
+Depends: permute (>= 0.9-0), R (>= 4.1.0)
+Imports: MASS, cluster, lattice, mgcv
+Suggests: parallel, knitr, markdown
+License: GPL-2
+MD5sum: 8af8a44fefabf3ab99a0b3abb2b1682e
+File: vegan_2.7-6.tgz
+
+Package: viridisLite
+Version: 0.4.3
+Depends: R (>= 2.10)
+Suggests: hexbin (>= 1.27.0), ggplot2 (>= 1.0.1), testthat, covr
+License: MIT + file LICENSE
+MD5sum: 83445396fcda8e37120348484c244f63
+File: viridisLite_0.4.3.tgz
+
+Package: vroom
+Version: 1.7.1.9000
+Depends: R (>= 4.1)
+Imports: bit64, cli (>= 3.2.0), crayon, glue, hms, lifecycle (>=
+        1.0.3), methods, rlang (>= 1.1.0), stats, tibble (>= 2.0.0),
+        tidyselect, tzdb (>= 0.1.1), vctrs (>= 0.2.0), withr
+LinkingTo: cpp11 (>= 0.2.0), progress (>= 1.2.3), tzdb (>= 0.1.1)
+Suggests: archive, bench (>= 1.1.0), covr, curl, dplyr, forcats, fs,
+        ggplot2, knitr, patchwork, prettyunits, purrr, rmarkdown,
+        rstudioapi, scales, spelling, testthat (>= 2.1.0), tidyr,
+        utils, waldo, xml2
+License: MIT + file LICENSE
+MD5sum: f2fda2494fffc4785cfc833b6ad65eac
+File: vroom_1.7.1.9000.tgz
+
+Package: withr
+Version: 3.0.3
+Depends: R (>= 3.6.0)
+Imports: graphics, grDevices
+Suggests: callr, DBI, knitr, methods, rlang, rmarkdown (>= 2.12),
+        RSQLite, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: b9d1f008c66332e986372b51ff5ded77
+File: withr_3.0.3.tgz
+
+Package: xfun
+Version: 0.61
+Depends: R (>= 3.2.0)
+Imports: grDevices, stats, tools
+Suggests: testit, parallel, codetools, methods, rstudioapi, tinytex (>=
+        0.30), mime, litedown (>= 0.6), commonmark, knitr (>= 1.50),
+        remotes, pak, curl, xml2, jsonlite, magick, yaml, data.table,
+        qs2
+License: MIT + file LICENSE
+MD5sum: 940a2109cb11acf10a942d78e425ee07
+File: xfun_0.61.tgz
+
+Package: XVector
+Version: 0.53.0
+Depends: R (>= 4.0.0), methods, BiocGenerics (>= 0.37.0), S4Vectors (>=
+        0.27.12), IRanges (>= 2.43.8)
+Imports: methods, utils, stats, tools, BiocGenerics, S4Vectors, IRanges
+LinkingTo: S4Vectors, IRanges
+Suggests: Biostrings, drosophila2probe, RUnit
+License: Artistic-2.0
+MD5sum: 3e300320de47c82b291d5cf795222f25
+File: XVector_0.53.0.tgz
+
+Package: yaml
+Version: 2.3.12
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
+License: BSD_3_clause + file LICENSE
+MD5sum: 91a473f8da540bf8ab9ab563ad3a88be
+File: yaml_2.3.12.tgz
+
+Package: zoo
+Version: 1.9-1
+Depends: R (>= 3.1.0), stats
+Imports: utils, graphics, grDevices, lattice (>= 0.20-27)
+Suggests: AER, coda, chron, ggplot2 (>= 3.5.0), knitr, mondate, scales,
+        stinepack, strucchange, timeDate, timeSeries (>= 4021.104),
+        tinyplot, tis, tseries, xts
+License: GPL-2 | GPL-3
+MD5sum: 01b5f4c188696875ed0761deeb37097a
+File: zoo_1.9-1.tgz
