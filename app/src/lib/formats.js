@@ -16,7 +16,7 @@ function rowsOf(text) {
   const lines = text.replace(/\r/g, '').split('\n');
   const out = []; let header = null;
   for (const l of lines) {
-    if (!l.trim()) continue;
+    if (!l.replace(/[\s,]/g, '')) continue;   // blank, or only delimiters (an empty spreadsheet row)
     if (l.startsWith('#')) {
       // A leading '#' header (e.g. "#OTU ID", "#SampleID") is the header; other comment lines are skipped.
       if (!header && /^#\s*(OTU|Feature|Sample|ASV|Taxon|Name|ID)/i.test(l) && !/^#q2:/i.test(l)) { header = l.replace(/^#\s*/, ''); out.push(header); }
@@ -39,13 +39,37 @@ function splitLine(line, sep) {
   }
   out.push(cur.trim()); return out;
 }
+// Every row is checked against the header. A row with fewer cells is a cut-off line, and a row with more cells is
+// usually a header without the ID cell (R's write.table), which shifts every value one column. Reading either
+// would give a table with wrong numbers and no message. Empty cells after the last named column (trailing
+// delimiters, empty spreadsheet columns) are removed from the header and the rows first.
+// exact: count tables, where a missing cell would become a zero; otherwise (metadata, taxonomy) a short row is
+// missing values. The message does not name the kind of file: readFile tries several readers on one file.
+function checkWidth(R, exact) {
+  const head = R[0]; while (head.length > 1 && head[head.length - 1] === '') head.pop();
+  const w = head.length;
+  for (let i = 1; i < R.length; i++) {
+    const r = R[i]; while (r.length > w && r[r.length - 1] === '') r.pop();
+    const row = `The row "${String(r[0]).slice(0, 40)}" has ${r.length} cells but the header has ${w}.`;
+    if (r.length > w) throw new Error(`${row} A column may lack its header, or the header may lack the cell for the ID column, as in files written by R's write.table (write them with col.names = NA, quote = FALSE).`);
+    if (exact && r.length < w) throw new Error(`${row} The file may be cut off.`);
+  }
+  return R;
+}
 // Read counts must be non-negative integers. Fractions mean relative abundances or normalised values (e.g. a
 // MetaPhlAn table), which would otherwise round to 0/1 "counts" and be removed later without explanation.
 const toCount = v => {
+  // Number() reads '', ' ', null and false as 0, true as 1 and '0x2B' as 43: none of these is a count
+  if (typeof v === 'string' && !v.trim()) throw new Error('An empty cell is not a count. Write 0 where a taxon was not seen; if cells are missing, the file may be cut off.');
+  if (v == null || typeof v === 'boolean' || (typeof v === 'string' && !/^\s*\+?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?\s*$/i.test(v))) throw new Error(`"${v}" is not a non-negative count.`);
   const x = Number(v); if (!Number.isFinite(x) || x < 0) throw new Error(`"${v}" is not a non-negative count.`);
   if (Math.abs(x - Math.round(x)) > 1e-6) throw new Error(`"${v}" is not a whole number. This looks like relative abundance or normalised data; Nbiome needs raw read counts (e.g. the feature table before normalisation).`);
+  // counts are held as 32-bit integers; a larger value would wrap to a negative number
+  if (x > 2147483647) throw new Error(`"${v}" is too large for a read count (the limit is 2,147,483,647).`);
   return Math.round(x);
 };
+// A BIOM table whose parts disagree (cut off, or written wrongly) is refused; reading it would drop counts.
+const biomBroken = why => new Error(`This BIOM table is incomplete or inconsistent (${why}).`);
 
 const isMissingValue = v => v == null || v === '' || /^(na|nan|none|null|missing|unknown|not applicable|not provided)$/i.test(String(v).trim());
 
@@ -58,7 +82,7 @@ export function splitLineage(s) {
 // Table: features x samples (header = sample IDs) or samples x features. Orientation is decided later
 // against metadata; here we keep both possibilities.
 function readTable(text) {
-  const R = rowsOf(text), head = R[0].slice(1), body = R.slice(1);
+  const R = checkWidth(rowsOf(text), true), head = R[0].slice(1), body = R.slice(1);
   let taxCol = head.findIndex(h => /^(taxonomy|taxon|lineage)$/i.test(h));
   const valueCols = head.map((h, j) => j).filter(j => j !== taxCol);
   return {
@@ -74,14 +98,21 @@ function readShared(text) {
   const otuCols = head.map((h, j) => j).filter(j => j !== gi && j !== ni && !/^label$/i.test(head[j]));
   const label0 = R[1][head.findIndex(h => /^label$/i.test(h))];
   const body = R.slice(1).filter(r => r[head.findIndex(h => /^label$/i.test(h))] === label0);   // first distance label only
+  checkWidth([head, ...body], true);
   return { taxa: otuCols.map(j => head[j]), samples: body.map(r => r[gi]), counts: body.map(r => Int32Array.from(otuCols, j => toCount(r[j]))) };
 }
 function readBiomJson(text) {
   const b = JSON.parse(text);
   if (!b.shape || !b.rows || !b.columns) throw new Error('This JSON file is not a BIOM table.');
-  const [nO, nS] = b.shape, counts = Array.from({ length: nS }, () => new Int32Array(nO));
-  if (b.matrix_type === 'sparse') for (const [i, j, v] of b.data) counts[j][i] = toCount(v);
-  else b.data.forEach((row, i) => row.forEach((v, j) => { counts[j][i] = toCount(v); }));
+  const [nO, nS] = b.shape;
+  if (b.rows.length !== nO || b.columns.length !== nS) throw biomBroken(`shape ${nO} x ${nS}, but ${b.rows.length} rows and ${b.columns.length} columns`);
+  const counts = Array.from({ length: nS }, () => new Int32Array(nO));
+  const inside = (i, j) => { if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && i < nO && j >= 0 && j < nS)) throw biomBroken(`the entry with indices [${i}, ${j}] is outside the shape ${nO} x ${nS}`); };
+  if (b.matrix_type === 'sparse') for (const [i, j, v] of b.data) { inside(i, j); counts[j][i] = toCount(v); }
+  else {
+    if (b.data.length !== nO) throw biomBroken(`${b.data.length} data rows for ${nO} observations`);
+    b.data.forEach((row, i) => { if (row.length !== nS) throw biomBroken(`the data row of ${b.rows[i].id} has ${row.length} values for ${nS} samples`); row.forEach((v, j) => { counts[j][i] = toCount(v); }); });
+  }
   const taxonomy = b.rows.some(r => r.metadata?.taxonomy) ? b.rows.map(r => { const t = r.metadata?.taxonomy; return Array.isArray(t) ? t.map(x => String(x).replace(/^[a-z]__/, '')) : splitLineage(t); }) : null;
   const meta = {};
   if (b.columns.some(c => c.metadata)) for (const k of Object.keys(b.columns.find(c => c.metadata)?.metadata || {})) meta[k] = b.columns.map(c => String(c.metadata?.[k] ?? ''));
@@ -98,8 +129,14 @@ async function readBiomHdf5(bytes) {
     const [nO, nS] = Array.from(shape, Number);
     const taxa = Array.from(f.get('observation/ids').value), samples = Array.from(f.get('sample/ids').value);
     const data = f.get('observation/matrix/data').value, ind = f.get('observation/matrix/indices').value, ptr = f.get('observation/matrix/indptr').value;
+    if (taxa.length !== nO || samples.length !== nS) throw biomBroken(`shape ${nO} x ${nS}, but ${taxa.length} observation IDs and ${samples.length} sample IDs`);
+    if (ptr.length !== nO + 1 || Number(ptr[0]) !== 0 || Number(ptr[nO]) !== data.length || ind.length !== data.length) throw biomBroken('the matrix index does not match the data');
+    for (let i = 0; i < nO; i++) if (Number(ptr[i + 1]) < Number(ptr[i])) throw biomBroken('the matrix index is not in order');
     const counts = Array.from({ length: nS }, () => new Int32Array(nO));
-    for (let i = 0; i < nO; i++) for (let k = Number(ptr[i]); k < Number(ptr[i + 1]); k++) counts[Number(ind[k])][i] = toCount(data[k]);
+    for (let i = 0; i < nO; i++) for (let k = Number(ptr[i]); k < Number(ptr[i + 1]); k++) {
+      const j = Number(ind[k]); if (!(j >= 0 && j < nS)) throw biomBroken(`a sample index ${j} is outside the ${nS} samples`);
+      counts[j][i] = toCount(data[k]);
+    }
     let taxonomy = null;
     const t = f.get('observation/metadata/taxonomy');
     if (t) {
@@ -121,7 +158,7 @@ async function readQza(bytes) {
   throw new Error(`This QIIME 2 artifact (${type || 'unknown type'}) is not a feature table, taxonomy or tree.`);
 }
 function readTaxonomy(text) {
-  const R = rowsOf(text), head = R[0];
+  const R = checkWidth(rowsOf(text), false), head = R[0];
   const ti = head.findIndex(h => /^(taxon|taxonomy|lineage)$/i.test(h));
   if (ti >= 0) return { ids: R.slice(1).map(r => r[0]), taxonomy: R.slice(1).map(r => splitLineage(r[ti])) };
   // rank columns (e.g. Kingdom, Phylum, ...)
@@ -130,9 +167,12 @@ function readTaxonomy(text) {
   throw new Error('No taxonomy column found (expected "Taxon" or rank columns such as Phylum, Genus).');
 }
 function readMetadata(text) {
-  const R = rowsOf(text), head = R[0];
+  const R = checkWidth(rowsOf(text), false), head = R[0];
   const ids = R.slice(1).map(r => r[0]), meta = {};
-  head.slice(1).forEach((col, k) => { meta[col] = R.slice(1).map(r => r[k + 1] ?? ''); });
+  head.slice(1).forEach((col, k) => {
+    if (Object.hasOwn(meta, col)) throw new Error(`The metadata has two columns named "${col}".`);   // the second would replace the first
+    meta[col] = R.slice(1).map(r => r[k + 1] ?? '');
+  });
   return { ids, meta, columns: head.slice(1) };
 }
 
@@ -153,11 +193,13 @@ async function readPhyloseqRds(bytes, onStatus) {
       md <- if (!is.null(access(ps, "sam_data"))) data.frame(sample_data(ps), check.names = FALSE) else NULL
       tx <- if (!is.null(access(ps, "tax_table"))) { t <- as(tax_table(ps), "matrix"); t[is.na(t)] <- ""; t } else NULL
       tr <- if (!is.null(access(ps, "phy_tree"))) ape::write.tree(phy_tree(ps)) else ""
-      jsonlite::toJSON(list(samples = rownames(o), taxa = colnames(o), counts = unname(split(round(o), row(o))),
+      jsonlite::toJSON(list(samples = rownames(o), taxa = colnames(o), counts = unname(split(o, row(o))),
         meta = if (is.null(md)) NULL else lapply(md, as.character), ranks = colnames(tx),
-        tax = if (is.null(tx)) NULL else unname(split(tx[colnames(o), , drop = FALSE], row(tx))), tree = tr), auto_unbox = TRUE)`);
+        tax = if (is.null(tx)) NULL else unname(split(tx[colnames(o), , drop = FALSE], row(tx))), tree = tr), auto_unbox = TRUE, digits = NA)`);
     const j = JSON.parse((await r.toJs()).values[0]);
-    return { taxa: j.taxa, samples: j.samples, counts: j.counts.map(c => Int32Array.from(c)), meta: j.meta || {},
+    // the values come unrounded (digits = NA), so fractions, negative and missing values (sent as "NA") are refused
+    // by toCount, as in every other reader, instead of being rounded to counts
+    return { taxa: j.taxa, samples: j.samples, counts: j.counts.map(c => Int32Array.from(c, v => toCount(v ?? 'NA'))), meta: j.meta || {},
       taxonomy: j.tax || null, ranks: j.ranks || null, tree: j.tree || null };
   } finally { w.close(); }
 }
@@ -215,7 +257,26 @@ export function assembleDataset(parts) {
     }
     if (lineage) taxonomy = lineage.map(splitLineage);
   } else { ({ taxa, samples, counts } = tableP); }
-  if (taxP) { const m = new Map(taxP.ids.map((id, i) => [id, taxP.taxonomy[i]])); if (taxa.some(t => m.has(t))) taxonomy = taxa.map(t => m.get(t) || []); }
+  // A sample ID that appears twice in the table cannot be matched to one metadata row. In the metadata, two rows for
+  // one sample of the table are refused when they differ (the last would win without a message); identical rows,
+  // rows without an ID and rows for samples that are not in the table do no harm.
+  const seenS = new Set();
+  for (const x of samples) { if (x !== '' && seenS.has(x)) throw new Error(`The sample ID "${x}" appears more than once in the feature table.`); seenS.add(x); }
+  if (metaP) {
+    const first = new Map(), cols = Object.values(meta);
+    metaIds.forEach((id, i) => {
+      if (!first.has(id)) { first.set(id, i); return; }
+      if (id !== '' && seenS.has(id) && cols.some(v => (v[i] ?? '') !== (v[first.get(id)] ?? ''))) throw new Error(`The sample ID "${id}" has two different rows in the metadata file.`);
+    });
+  }
+  if (taxP) {
+    const m = new Map();
+    taxP.ids.forEach((id, i) => {
+      if (m.has(id) && m.get(id).join(';') !== taxP.taxonomy[i].join(';')) throw new Error(`The taxon ID "${id}" has two different lineages in the taxonomy file.`);
+      m.set(id, taxP.taxonomy[i]);
+    });
+    if (taxa.some(t => m.has(t))) taxonomy = taxa.map(t => m.get(t) || []);
+  }
   // align metadata to samples; keep samples that have metadata
   const mIndex = new Map((metaIds || []).map((id, i) => [id, i]));
   const keepS = samples.map((s, i) => mIndex.has(s) ? i : -1).filter(i => i >= 0);
@@ -233,6 +294,7 @@ export function assembleDataset(parts) {
   if (!groupCols) throw new Error('The metadata has no column with 2 to 30 groups to compare.');
   // all samples at about 100 or 1 reads: proportions or percentages, not counts
   const tots = keepS.map(i => counts[i].reduce((a, b) => a + b, 0));
+  if (tots.some(t => t > 2147483647)) throw new Error('A sample has more than 2,147,483,647 reads in total, which is more than Nbiome can hold.');
   if (tots.length && tots.every(t => t <= 101)) throw new Error('Every sample has at most 101 reads in total. This looks like relative abundance (percentages or proportions); Nbiome needs raw read counts.');
   const ranks = tableP.ranks || (taxonomy ? RANKS.slice(0, Math.max(...taxonomy.map(t => t.length))) : null);
   return {
