@@ -3,6 +3,11 @@
 !/.gitignore
 !/LICENSE
 !/README.md
+!/.gitattributes
+!/start.sh
+!/start.command
+!/start.bat
+!/start.mjs
 !/app/
 !/r/
 /r/*
